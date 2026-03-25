@@ -1,3 +1,9 @@
 .DS_Store
 .vscode
 unity/native/papi-python/build_linux_x64_papi-python_debug
+Binaries/
+Typing/
+unreal/Puerts/Intermediate
+unreal/Puerts/Source/CSharpParamDefaultValueMetas
+Content/
+unreal/Puerts/ThirdParty/v8_9.4.146.24
