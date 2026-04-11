@@ -13,11 +13,11 @@ public class DeclarationGenerator : ModuleRules
 {
     public DeclarationGenerator(ReadOnlyTargetRules Target) : base(Target) 
     {
-        PublicIncludePaths.AddRange(
-            new string[] {
-                "Programs/UnrealHeaderTool/Public",
-            }
-        );
+        string UhtPublicIncludePath = Path.Combine(Target.RelativeEnginePath, "Source", "Programs", "UnrealHeaderTool", "Public");
+        if (Directory.Exists(UhtPublicIncludePath))
+        {
+            PublicIncludePaths.Add(UhtPublicIncludePath);
+        }
         PublicDependencyModuleNames.AddRange(
             new string[]
             {

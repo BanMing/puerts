@@ -6,6 +6,7 @@
 */
 
 using UnrealBuildTool;
+using System.IO;
 
 
 namespace UnrealBuildTool.Rules
@@ -20,11 +21,11 @@ namespace UnrealBuildTool.Rules
 
             PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 
-            PublicIncludePaths.AddRange(
-                new string[] {
-                    "Programs/UnrealHeaderTool/Public",
-                }
-                );
+            string UhtPublicIncludePath = Path.Combine(Target.RelativeEnginePath, "Source", "Programs", "UnrealHeaderTool", "Public");
+            if (Directory.Exists(UhtPublicIncludePath))
+            {
+                PublicIncludePaths.Add(UhtPublicIncludePath);
+            }
 
 
             PrivateIncludePaths.AddRange(

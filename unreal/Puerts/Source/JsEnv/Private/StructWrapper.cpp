@@ -505,14 +505,14 @@ void FStructWrapper::Find(const v8::FunctionCallbackInfo<v8::Value>& Info)
         if (Info.Length() > 1)
         {
             UObject* Outer = FV8Utils::GetUObject(Context, Info[1]);
-            Object = StaticFindObject(Class, Outer, *FV8Utils::ToFString(Isolate, Info[0]), false);
+            Object = StaticFindObject(Class, Outer, *FV8Utils::ToFString(Isolate, Info[0]), EFindObjectFlags::None);
         }
         else
         {
 #if (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 1) || ENGINE_MAJOR_VERSION > 5
             Object = StaticFindFirstObject(Class, *FV8Utils::ToFString(Isolate, Info[0]));
 #else
-            Object = StaticFindObject(Class, ANY_PACKAGE, *FV8Utils::ToFString(Isolate, Info[0]), false);
+            Object = StaticFindObject(Class, ANY_PACKAGE, *FV8Utils::ToFString(Isolate, Info[0]), EFindObjectFlags::None);
 #endif
         }
 
