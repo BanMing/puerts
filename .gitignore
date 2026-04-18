@@ -2,5 +2,5 @@
 .vscode
 Binaries/
 Intermediate
-Source/CSharpParamDefaultValueMetas
+Source/CSharpParamDefaultValueMetas/obj
 ThirdParty/v8_9.4.146.24
